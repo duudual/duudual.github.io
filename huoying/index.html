@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1420">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' blob:; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'">
+<title>火影战记 · 1.17 经典重制</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="play.webmanifest">
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff5db}
+body{user-select:none;-webkit-user-select:none;overscroll-behavior:none;-webkit-touch-callout:none;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+#field{position:fixed;top:0;right:0;bottom:0;left:0;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);touch-action:none}
+canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;outline:0;width:100%;height:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#loading{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1e1110 radial-gradient(ellipse at 50% 40%,#a94331,#371817 62%,#120908)}
+#loading[hidden],#retry[hidden]{display:none}
+#loading img{width:39vw;max-width:49vh;height:auto}
+#loading span{color:#fff8dc;font-size:15px;text-shadow:0 2px 2px #1e0707}
+#bar{width:40vw;max-width:47vh;height:6px;border:1px solid #1a0c09;margin:20px 0 9px;background:#42322f}
+#progress{background:#ffce4e;width:2%;height:100%;transition:width .14s}
+#retry,#reload{color:#ffde8a;background:transparent;border:0;text-decoration:underline;font-size:15px;padding:14px;cursor:pointer}
+#reload{position:absolute;bottom:4%;visibility:hidden;animation:show 0s 15s forwards}
+@keyframes show{to{visibility:visible}}
+#tip{display:none;margin-top:14px;color:#f2c598;font-size:13px}
+@media (pointer:coarse) and (orientation:portrait){#tip{display:block}}
+</style>
+</head>
+<body>
+<div id="field"><canvas width="1440" height="810" id="stage" tabindex="0" role="application" aria-label="火影战记。触屏点头像选人，左侧摇杆移动，右侧按键出招。键盘用方向键选人，回车开始。对局中方向键移动，J 普攻，K L U I O 施放技能，空格吃拉面，H 查看说明。"></canvas></div>
+<div id="loading"><img src="img/11927785c3c7f29a9498.png" alt="火影战记 1.17"><div id="bar"><div id="progress"></div></div><span id="info" role="status">正在载入忍者</span><small id="tip">请横握设备，左手移动，右手出招</small><button id="retry" hidden>重新加载</button><a id="reload" href="">重新打开游戏</a>
+<noscript>请在浏览器中开启 JavaScript 后刷新。</noscript></div>
+
+<script src="game-d71b0d597199838f6898.js"></script>
+</body>
+</html>
